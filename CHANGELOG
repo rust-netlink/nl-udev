@@ -1,18 +1,23 @@
 # Changelog
+## [0.1.0] - 2026-12-05
+### Breaking changes
+ - N/A
 
-## 0.1.0
-
-- Initial release with a Tokio socket backend.
-- Listen for processed events on `MONITOR_GROUP_UDEV`.
-- Parse both the systemd `libudev` envelope and kernel-style uevents with a
+### New features
+ - Initial release with a Tokio socket backend.
+ - Listen for processed events on `MONITOR_GROUP_UDEV`.
+ - Parse both the systemd `libudev` envelope and kernel-style uevents with a
   permissive, forward-compatible parser.
-- Require `&mut self` for polling and stream creation so one monitor has one
+ - Require `&mut self` for polling and stream creation so one monitor has one
   consumer.
-- Size received datagrams dynamically, reuse the receive buffer, and enforce
+ - Size received datagrams dynamically, reuse the receive buffer, and enforce
   a documented 16 MiB datagram safety cap.
-- Allow configuring the requested receive queue size and querying the
+ - Allow configuring the requested receive queue size and querying the
   effective `SO_RCVBUF` value.
-- Report kernel event loss as an `UdevEvent` instead of an error.
-- Add capture-backed parser fixtures and a real `udevadm trigger` integration
+ - Report kernel event loss as an `UdevEvent` instead of an error.
+ - Add capture-backed parser fixtures and a real `udevadm trigger` integration
   test.
-- Set the MSRV to Rust 1.88 with edition 2024 and add an MSRV CI job.
+ - Set the MSRV to Rust 1.88 with edition 2024 and add an MSRV CI job.
+
+### Bug fixes
+ - N/A
