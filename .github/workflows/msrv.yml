@@ -1,0 +1,29 @@
+name: Minimum Supported Rust Version Test
+
+concurrency:
+  group: msrv-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - main
+
+jobs:
+  build_on_msrv:
+    strategy:
+      fail-fast: true
+
+    name: Build on MSRV
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.88
+        run: rustup install 1.88
+
+      - name: Build test
+        run: cargo +1.88 build --ignore-rust-version

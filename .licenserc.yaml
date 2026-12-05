@@ -1,0 +1,16 @@
+header:
+  license:
+    content: |
+      SPDX-License-Identifier: MIT
+  paths-ignore:
+    - 'target'
+    - '**/*.toml'
+    - '**/*.lock'
+    - '**/*.yml'
+    - '**/*.bin'
+    - '**/*.md'
+    - 'CHANGELOG'
+    - 'LICENSE-MIT'
+    - '.gitignore'
+
+  comment: on-failure
