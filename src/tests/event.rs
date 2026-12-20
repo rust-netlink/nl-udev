@@ -123,7 +123,7 @@ fn permissively_accepts_minimal_event() {
     assert_eq!(event.action(), "future-action");
     assert_eq!(event.devpath(), std::path::Path::new("/devices/example"));
     assert_eq!(event.subsystem(), None);
-    assert_eq!(event.seqnum(), Some(0));
+    assert_eq!(event.seqnum(), None);
 }
 
 #[test]

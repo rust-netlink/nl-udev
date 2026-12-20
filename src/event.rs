@@ -130,9 +130,12 @@ impl UdevEvent {
 
     /// The numeric `SEQNUM` property, if present and valid.
     ///
-    /// A missing, nonnumeric, or zero value is not treated as an error.
+    /// A missing, nonnumeric, or zero value yields `None`.
     pub fn seqnum(&self) -> Option<u64> {
-        self.property("SEQNUM")?.parse().ok()
+        self.property("SEQNUM")?
+            .parse()
+            .ok()
+            .filter(|&seqnum| seqnum != 0)
     }
 
     /// The origin of this monitor entry.
